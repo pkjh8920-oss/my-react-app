@@ -1,0 +1,427 @@
+.chess {
+  --ivory: #f0d9b5;
+  --wood: #b58863;
+  --ink: #241a12;
+  --cream: #f7efe2;
+  --gold: #e0b35a;
+
+  flex: 1;
+  padding: 48px 20px;
+  background: var(--ink);
+  color: var(--cream);
+  word-break: keep-all;
+}
+
+.chess h1,
+.chess h2,
+.chess h3 {
+  color: var(--cream);
+}
+
+.chess .eyebrow {
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  font-size: 0.85rem;
+}
+
+.chess .home h1 {
+  margin: 8px 0 12px;
+  line-height: 1.2;
+  font-size: 4rem;
+}
+
+.chess .board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(420px, 100%);
+  margin: 32px auto;
+  border: 8px solid #5a3d28;
+  border-radius: 6px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  container-type: inline-size;
+}
+
+.chess .square {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 9cqw;
+  line-height: 1;
+}
+
+.chess .light {
+  background: var(--ivory);
+}
+
+.chess .dark {
+  background: var(--wood);
+}
+
+.chess .piece.white {
+  color: #fff;
+  text-shadow: 0 0 2px #000, 0 0 2px #000;
+}
+
+.chess .piece.black {
+  color: #111;
+}
+
+.chess .button {
+  display: inline-block;
+  padding: 14px 40px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.chess .button:hover {
+  filter: brightness(1.1);
+}
+
+.chess a:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.chess .rules {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.chess .rules h1 {
+  font-size: 2.5rem;
+}
+
+.chess .back {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.chess .rules section {
+  margin-bottom: 40px;
+}
+
+.chess .rules h2 {
+  color: var(--gold);
+  border-bottom: 1px solid rgba(224, 179, 90, 0.35);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.chess .rules h3 {
+  margin: 16px 0 4px;
+  font-size: 1.05rem;
+}
+
+.chess .rules li {
+  margin-bottom: 6px;
+}
+
+.chess .pieces {
+  list-style: none;
+  padding: 0;
+}
+
+.chess .pieces li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.chess .pieces h3 {
+  margin: 0 0 2px;
+}
+
+.chess .pieces small {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.chess .piece-icon {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 2.4rem;
+}
+
+/* 첫 화면 배경: 조명 아래 원근감 있는 체스판 바닥 */
+.chess.is-home {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 30%, #5a3d28 0%, var(--ink) 55%, #0e0a07 100%);
+}
+
+.chess.is-home::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 48%;
+  background: repeating-conic-gradient(var(--wood) 0 25%, #3a281a 0 50%) 0 0 / 120px 120px;
+  transform: perspective(420px) rotateX(58deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(transparent, #000 70%);
+}
+
+.chess .deco {
+  position: absolute;
+  z-index: -1;
+  bottom: 6%;
+  font-size: clamp(9rem, 30vw, 20rem);
+  line-height: 1;
+  color: var(--ivory);
+  opacity: 0.14;
+  user-select: none;
+}
+
+.chess .deco.knight {
+  left: 2%;
+}
+
+.chess .deco.king {
+  right: 2%;
+}
+
+.chess .menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.chess .menu .button {
+  min-width: 200px;
+  box-sizing: border-box;
+}
+
+.chess .button.outline {
+  background: rgba(36, 26, 18, 0.75);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+
+/* 게임 화면 */
+.chess .game {
+  width: min(560px, 100%);
+  margin: 0 auto;
+}
+
+.chess .game-nav {
+  display: flex;
+  justify-content: space-between;
+}
+
+.chess .game-nav a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.chess .status {
+  margin: 20px 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.chess .game .board {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 16px auto;
+}
+
+.chess button.square {
+  position: relative;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.chess .square.last {
+  background-image: linear-gradient(rgba(255, 230, 80, 0.45), rgba(255, 230, 80, 0.45));
+}
+
+.chess .square.selected {
+  box-shadow: inset 0 0 0 4px #2f7d4f;
+}
+
+.chess .square.checked {
+  background-image: radial-gradient(circle, #e53935 35%, transparent 75%);
+}
+
+.chess .square.target::after {
+  content: '';
+  position: absolute;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(20, 90, 50, 0.6);
+}
+
+.chess .square.capture {
+  box-shadow: inset 0 0 0 4px rgba(190, 40, 30, 0.85);
+}
+
+.chess .controls,
+.chess .promotion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.chess .promotion span {
+  width: 100%;
+}
+
+.chess .controls button,
+.chess .promotion button {
+  padding: 10px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.chess .controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.chess button:focus-visible {
+  outline: 3px solid #4aa3ff;
+  outline-offset: -3px;
+}
+
+/* 게임 화면 꾸밈: 판에 시선이 가도록 배경은 옅게 둡니다. */
+.chess.is-game {
+  padding-block: 24px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(90, 61, 40, 0.55), transparent 65%),
+    repeating-conic-gradient(rgba(240, 217, 181, 0.035) 0 25%, transparent 0 50%) 0 0 / 96px 96px,
+    var(--ink);
+}
+
+/* 화면 높이가 낮아도 판과 버튼이 함께 보이도록 너비를 줄입니다. */
+.chess .game {
+  width: min(540px, 100%, max(320px, 100svh - 330px));
+}
+
+.chess .status {
+  margin: 14px 0;
+}
+
+.chess .game .board {
+  margin: 10px 0;
+  border: 12px solid transparent;
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) padding-box,
+    linear-gradient(135deg, #7a5436, #3f2a1a 50%, #6b472c) border-box;
+  box-shadow:
+    0 0 0 1px rgba(224, 179, 90, 0.45),
+    0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.chess .player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(240, 217, 181, 0.12);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+
+.chess .player.active {
+  border-color: var(--gold);
+  background: rgba(224, 179, 90, 0.12);
+}
+
+.chess .badge {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.chess .badge.white {
+  background: var(--ivory);
+  color: #fff;
+  text-shadow: 0 0 2px #000, 0 0 2px #000;
+}
+
+.chess .badge.black {
+  background: var(--wood);
+  color: #111;
+}
+
+.chess .captured {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  text-align: right;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.chess .captured.white {
+  color: var(--cream);
+}
+
+.chess .captured.black {
+  color: #000;
+  text-shadow: 0 0 3px var(--ivory), 0 0 3px var(--ivory);
+}
+
+.chess .player + .promotion,
+.chess .player + .controls {
+  margin-top: 14px;
+}
+
+.chess .coord {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(36, 26, 18, 0.75);
+  pointer-events: none;
+}
+
+.chess .coord.rank {
+  top: 3px;
+  left: 3px;
+}
+
+.chess .coord.file {
+  right: 3px;
+  bottom: 3px;
+}

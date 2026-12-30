@@ -10,8 +10,7 @@ function App() {
   return (
     <>
       <section id="center">
-        안녕하세요,
-        {/* <div className="hero">
+        <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
           <img src={viteLogo} className="vite" alt="Vite logo" />
@@ -47,6 +46,7 @@ function App() {
                 Explore Vite
               </a>
             </li>
+            
             <li>
               <a href="https://react.dev/" target="_blank">
                 <img className="button-icon" src={reactLogo} alt="" />
@@ -111,7 +111,7 @@ function App() {
               </a>
             </li>
           </ul>
-        </div> */}
+        </div> 
       </section>
 
       <div className="ticks"></div>
