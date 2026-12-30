@@ -1,10 +1,10 @@
-import { glyph } from './pieces.js'
+import Piece from './Piece.jsx'
 
 export default function HomePage({ inProgress, onNewGame }) {
   return (
     <main className="home">
-      <span className="deco knight" aria-hidden="true">{glyph('N')}</span>
-      <span className="deco king" aria-hidden="true">{glyph('K')}</span>
+      <Piece color="w" type="N" className="deco knight" />
+      <Piece color="w" type="K" className="deco king" />
 
       <p className="eyebrow">8 × 8 위의 두뇌 싸움</p>
       <h1>체스</h1>

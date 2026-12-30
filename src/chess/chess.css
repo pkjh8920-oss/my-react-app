@@ -57,13 +57,10 @@
   background: var(--wood);
 }
 
-.chess .piece.white {
-  color: #fff;
-  text-shadow: 0 0 2px #000, 0 0 2px #000;
-}
-
-.chess .piece.black {
-  color: #111;
+.chess .square .piece {
+  width: 90%;
+  height: 90%;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45));
 }
 
 .chess .button {
@@ -152,8 +149,11 @@
   place-items: center;
   border-radius: 8px;
   background: var(--ivory);
-  color: var(--ink);
-  font-size: 2.4rem;
+}
+
+.chess .piece-icon .piece {
+  width: 48px;
+  height: 48px;
 }
 
 /* 첫 화면 배경: 조명 아래 원근감 있는 체스판 바닥 */
@@ -184,11 +184,10 @@
   position: absolute;
   z-index: -1;
   bottom: 6%;
-  font-size: clamp(9rem, 30vw, 20rem);
-  line-height: 1;
-  color: var(--ivory);
-  opacity: 0.14;
-  user-select: none;
+  width: clamp(9rem, 30vw, 20rem);
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0.16;
 }
 
 .chess .deco.knight {
@@ -372,34 +371,37 @@
   line-height: 1;
 }
 
+.chess .badge .piece {
+  width: 26px;
+  height: 26px;
+}
+
 .chess .badge.white {
-  background: var(--ivory);
-  color: #fff;
-  text-shadow: 0 0 2px #000, 0 0 2px #000;
+  background: #4a3424;
 }
 
 .chess .badge.black {
   background: var(--wood);
-  color: #111;
 }
 
 .chess .captured {
   flex: 1;
   min-width: 0;
-  font-size: 20px;
-  line-height: 1.2;
-  text-align: right;
-  overflow-wrap: anywhere;
-  word-break: break-all;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
-.chess .captured.white {
-  color: var(--cream);
+.chess .captured .piece {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 0 1px var(--ivory));
 }
 
-.chess .captured.black {
-  color: #000;
-  text-shadow: 0 0 3px var(--ivory), 0 0 3px var(--ivory);
+.chess .promotion .piece {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
 }
 
 .chess .player + .promotion,

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { applyMove, legalMoves, status } from './engine.js'
-import { COLORS, NAMES, glyph } from './pieces.js'
+import Piece from './Piece.jsx'
+import { COLORS, NAMES } from './pieces.js'
 
 const squareName = (i) => 'abcdefgh'[i % 8] + (8 - Math.floor(i / 8))
 
@@ -24,14 +25,18 @@ export default function GamePage({ history, setHistory, onNewGame }) {
 
   const player = (color) => (
     <div className={!result.over && state.turn === color ? 'player active' : 'player'}>
-      <span className={`badge ${color === 'w' ? 'white' : 'black'}`} aria-hidden="true">{glyph('K')}</span>
+      <span className={`badge ${color === 'w' ? 'white' : 'black'}`}>
+        <Piece color={color} type="K" />
+      </span>
       <strong>{COLORS[color]}</strong>
       <span
-        className={`captured ${color === 'w' ? 'black' : 'white'}`}
+        className="captured"
         role="img"
         aria-label={`잡은 기물: ${captured[color].map((t) => NAMES[t]).join(', ') || '없음'}`}
       >
-        {captured[color].map(glyph).join('')}
+        {captured[color].map((type, i) => (
+          <Piece key={i} color={color === 'w' ? 'b' : 'w'} type={type} />
+        ))}
       </span>
     </div>
   )
@@ -82,7 +87,7 @@ export default function GamePage({ history, setHistory, onNewGame }) {
             <button key={i} type="button" className={classes.join(' ')} aria-label={label} onClick={() => onSquare(i)}>
               {i % 8 === 0 && <span className="coord rank" aria-hidden="true">{8 - i / 8}</span>}
               {i >= 56 && <span className="coord file" aria-hidden="true">{'abcdefgh'[i % 8]}</span>}
-              {piece && <span className={`piece ${piece[0] === 'w' ? 'white' : 'black'}`}>{glyph(piece[1])}</span>}
+              {piece && <Piece color={piece[0]} type={piece[1]} />}
             </button>
           )
         })}
@@ -95,7 +100,7 @@ export default function GamePage({ history, setHistory, onNewGame }) {
           <span>바꿀 기물을 고르세요</span>
           {promotion.map((m) => (
             <button key={m.promotion} type="button" onClick={() => play(m)}>
-              {glyph(m.promotion)} {NAMES[m.promotion]}
+              <Piece color={state.turn} type={m.promotion} /> {NAMES[m.promotion]}
             </button>
           ))}
           <button type="button" onClick={clear}>취소</button>

@@ -1,10 +1,12 @@
+import Piece from './Piece.jsx'
+
 const PIECES = [
-  { icon: '♚', name: '킹', count: 1, move: '모든 방향으로 한 칸씩 움직입니다.' },
-  { icon: '♛', name: '퀸', count: 1, move: '가로, 세로, 대각선으로 원하는 만큼 움직입니다.' },
-  { icon: '♜', name: '룩', count: 2, move: '가로, 세로로 원하는 만큼 움직입니다.' },
-  { icon: '♝', name: '비숍', count: 2, move: '대각선으로 원하는 만큼 움직입니다.' },
-  { icon: '♞', name: '나이트', count: 2, move: 'L자(두 칸 간 뒤 옆으로 한 칸)로 움직이며, 다른 기물을 뛰어넘을 수 있습니다.' },
-  { icon: '♟', name: '폰', count: 8, move: '앞으로 한 칸 움직입니다. 처음에는 두 칸도 가능하며, 잡을 때는 대각선 앞 한 칸으로 갑니다.' },
+  { type: 'K', name: '킹', count: 1, move: '모든 방향으로 한 칸씩 움직입니다.' },
+  { type: 'Q', name: '퀸', count: 1, move: '가로, 세로, 대각선으로 원하는 만큼 움직입니다.' },
+  { type: 'R', name: '룩', count: 2, move: '가로, 세로로 원하는 만큼 움직입니다.' },
+  { type: 'B', name: '비숍', count: 2, move: '대각선으로 원하는 만큼 움직입니다.' },
+  { type: 'N', name: '나이트', count: 2, move: 'L자(두 칸 간 뒤 옆으로 한 칸)로 움직이며, 다른 기물을 뛰어넘을 수 있습니다.' },
+  { type: 'P', name: '폰', count: 8, move: '앞으로 한 칸 움직입니다. 처음에는 두 칸도 가능하며, 잡을 때는 대각선 앞 한 칸으로 갑니다.' },
 ]
 
 export default function RulesPage() {
@@ -39,7 +41,7 @@ export default function RulesPage() {
         <ul className="pieces">
           {PIECES.map((p) => (
             <li key={p.name}>
-              <span className="piece-icon" aria-hidden="true">{p.icon + '\uFE0E'}</span>
+              <span className="piece-icon" aria-hidden="true"><Piece color="b" type={p.type} /></span>
               <div>
                 <h3>
                   {p.name} <small>{p.count}개</small>
